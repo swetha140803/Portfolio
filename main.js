@@ -1,58 +1,81 @@
 const roles = [
-"Web Developer",
-"Frontend Developer"
+  "Frontend Developer",
+  "Web Developer",
+  "Angular Beginner"
 ];
 
-let index = 0;
-let charIndex = 0;
-let text = "";
 
-const typing = document.getElementById("typing-text");
 
-function type(){
+let roleIndex = 0;
 
-if(charIndex < roles[index].length){
+let characterIndex = 0;
 
-text += roles[index].charAt(charIndex);
-typing.textContent = text;
+let currentText = "";
 
-charIndex++;
 
-setTimeout(type,100);
 
-}
-else{
+const typingText = document.getElementById("typing-text");
 
-setTimeout(erase,1000);
 
-}
 
-}
+function typeText() {
 
-function erase(){
+  if (characterIndex < roles[roleIndex].length) {
 
-if(charIndex > 0){
+    currentText += roles[roleIndex].charAt(characterIndex);
 
-text = text.slice(0,-1);
-typing.textContent = text;
+    typingText.textContent = currentText;
 
-charIndex--;
+    characterIndex++;
 
-setTimeout(erase,50);
+    setTimeout(typeText, 100);
 
-}
-else{
+  }
 
-index++;
+  else {
 
-if(index >= roles.length){
-index = 0;
-}
+    setTimeout(eraseText, 1200);
 
-setTimeout(type,500);
+  }
 
 }
 
+
+
+function eraseText() {
+
+  if (characterIndex > 0) {
+
+    currentText = currentText.slice(0, -1);
+
+    typingText.textContent = currentText;
+
+    characterIndex--;
+
+    setTimeout(eraseText, 50);
+
+  }
+
+  else {
+
+    roleIndex++;
+
+    if (roleIndex >= roles.length) {
+
+      roleIndex = 0;
+
+    }
+
+    setTimeout(typeText, 500);
+
+  }
+
 }
 
-document.addEventListener("DOMContentLoaded",type);
+
+
+document.addEventListener("DOMContentLoaded", () => {
+
+  typeText();
+
+});
