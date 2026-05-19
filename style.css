@@ -375,16 +375,13 @@ transition:var(--transition);
 .card:hover{
 transform:translateY(-10px);
 
-box-shadow:var(--box-shadow);
 }
 
 
 
 .card h3{
 font-size:24px;
-
 margin-bottom:15px;
-
 color:var(--main-color);
 }
 
